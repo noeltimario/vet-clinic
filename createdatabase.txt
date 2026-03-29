@@ -1,0 +1,43 @@
+CREATE DATABASE vet_clinic;
+USE vet_clinic;
+
+-- PET OWNER
+CREATE TABLE pet_owner (
+    petOwnerID VARCHAR(50) PRIMARY KEY,
+    petOwnerFName VARCHAR(100),
+    petOwnerLName VARCHAR(100),
+    petOwnerBDate DATE,
+    petOwnerTelNo VARCHAR(20)
+);
+
+-- VETERINARIAN
+CREATE TABLE veterinarian (
+    vetID VARCHAR(50) PRIMARY KEY,
+    vetFName VARCHAR(100),
+    vetLName VARCHAR(100),
+    vetAddress VARCHAR(255),
+    vetSpecial VARCHAR(100)
+);
+
+-- PET
+CREATE TABLE pet (
+    petID VARCHAR(50) PRIMARY KEY,
+    petName VARCHAR(100),
+    petType VARCHAR(50),
+    petBreed VARCHAR(100),
+    petBDate DATE,
+    petOwnerID VARCHAR(50),
+    FOREIGN KEY (petOwnerID) REFERENCES pet_owner(petOwnerID)
+);
+
+-- CONSULTATION
+CREATE TABLE consultation (
+    consultID VARCHAR(50) PRIMARY KEY,
+    petID VARCHAR(50),
+    vetID VARCHAR(50),
+    consultDate DATETIME,
+    diagnoses TEXT,
+    prescription TEXT,
+    FOREIGN KEY (petID) REFERENCES pet(petID),
+    FOREIGN KEY (vetID) REFERENCES veterinarian(vetID)
+);
